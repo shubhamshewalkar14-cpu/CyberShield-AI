@@ -158,3 +158,11 @@ Full automated suite passed after implementation. The existing `v1.0.0` tag poin
 Use only this sanitized repository. `CHANGELOG.md` records the targeted Deep Vault motion changes (implemented in 6103b04); this release adds no application changes beyond that approved fix. Root MIT license is present; `public/licenses/` retains bundled font OFL-1.1 text. MIT does not override third-party notices.
 
 Production config remains static Vite build to `dist` with existing `vercel.json` headers. No backend/database/env vars. Vercel Hobby eligibility and quotas apply; no paid services enabled. No Git remote exists. Connect only to a newly created empty GitHub repo named `CyberShield-AI` after confirming destination under authenticated account. Explicit user approval is still required before push/deploy. Never push the original repo with historic unverified images. v1.0.0 tag remains fixed; v1.0.1 is local at the final verified release commit.
+
+## Deployment cleanup handoff (2026-12-30)
+
+Public production: `https://cybershield-ai-kappa.vercel.app`. Public preview: `https://cybershield-7u7tbtby3-shubham-projects7.vercel.app`. Deployed release code is `abc7d08` / tag `v1.0.1`. README has both links. Live production journey covers Academy and all four missions; desktop/mobile canvas checks observed all three environments ready and no browser page errors. Static entry/prototype/review and replacement WebP paths returned HTTP 200 with configured security headers.
+
+Remaining account cleanup: GitHub automatic deployment is not connected because Vercel says its GitHub App must be installed; browser installation currently redirects to GitHub login. Project Vercel Authentication was disabled to allow public access. The CLI-created automation bypass secret is still present in project settings; its value is unavailable in local project state, and CLI requires that secret to revoke. Revoke through Vercel dashboard Deployment Protection after secure sign-in. Do not expose the secret in chat.
+
+Known testing limitations remain Safari certification, human screen-reader review, hardware GPU throughput, and upstream `THREE.Clock` deprecation. No paid services used, and no backend/database/env config added.
