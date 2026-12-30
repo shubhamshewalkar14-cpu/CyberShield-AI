@@ -239,3 +239,11 @@ Open <http://127.0.0.1:5174/>. Build and run the complete checks with `npm.cmd t
 - Performance conclusion: no confirmed GPU/render bottleneck was measured. The adjustment targets camera response settings; no lights, shadows, geometry, or allocation paths were changed. A representative hardware GPU benchmark remains unavailable.
 - Full `npm.cmd test` was rerun after the change: build/typecheck, 5 unit tests, bundle audit, product/accessibility/responsive/offline/fallback journeys, prototype controls/captures and Firefox/WebKit smoke checks all passed. Existing `THREE.Clock` deprecation notices remain.
 - `v1.0.0` remains attached to its original release commit; this fix is committed separately and the tag was not moved. No push/deployment.
+
+## v1.0.1 release preparation (2026-12-30)
+
+- Release notes are in `CHANGELOG.md`; this release includes only the already-approved Deep Vault camera responsiveness fix from `6103b04` plus documentation/release metadata.
+- MIT root license was rechecked for 2026 Shubham Sanjay Shewalkar. Third-party font files retain OFL-1.1 notices in `public/licenses/`; the project MIT grant does not supersede third-party terms. Other dependency license statements remain scoped to their respective packages.
+- Existing Vercel static configuration remains `npm run build` to `dist`, with the checked-in security headers. No backend, database, environment variables, or paid service is required. Hobby use remains conditional on eligibility and platform quotas.
+- GitHub connection is prepared locally only: sanitized repo has no remote. To connect, create an empty GitHub repository named `CyberShield-AI` under the authenticated account and add its remote after confirming the account/repository destination; then obtain explicit approval before pushing. Never push the original historical repository.
+- Release tag v1.0.0 is preserved at its original commit. v1.0.1 is a new local tag created at the final release commit after build verification. No push or deployment performed.

@@ -152,3 +152,9 @@ Distribution safeguard: preserve the original workspace history; do not push it 
 Only `src/Scene.tsx` motion constants were changed for the modeled Deep Vault: camera follow 7/s to 12/s, drag orbit 0.003 to 0.0048 rad/px, pitch 0.005 to 0.0065 rad/px, wheel zoom 0.001 to 0.0015. Limits and demand rendering remain; no geometry or other-sector controls changed. A visible Chrome session confirmed 1440x900 desktop and 390x844 mobile dimensions, canvas readiness and an actual drag response. Scene counters read 39 meshes, 6 instanced meshes/6,142 instances, 289,076 triangles. No GPU performance bottleneck or GPU throughput was measured; RAF scheduling must not be used as its substitute.
 
 Full automated suite passed after implementation. The existing `v1.0.0` tag points to the earlier release commit and must not be moved; make a new local fix commit only. Do not push/deploy.
+
+## v1.0.1 release handoff (2026-12-30)
+
+Use only this sanitized repository. `CHANGELOG.md` records the targeted Deep Vault motion changes (implemented in 6103b04); this release adds no application changes beyond that approved fix. Root MIT license is present; `public/licenses/` retains bundled font OFL-1.1 text. MIT does not override third-party notices.
+
+Production config remains static Vite build to `dist` with existing `vercel.json` headers. No backend/database/env vars. Vercel Hobby eligibility and quotas apply; no paid services enabled. No Git remote exists. Connect only to a newly created empty GitHub repo named `CyberShield-AI` after confirming destination under authenticated account. Explicit user approval is still required before push/deploy. Never push the original repo with historic unverified images. v1.0.0 tag remains fixed; v1.0.1 is local at the final verified release commit.

@@ -1,5 +1,7 @@
 # CyberShield AI
 
+Release notes: [`CHANGELOG.md`](./CHANGELOG.md). Current release: **v1.0.1**.
+
 **Northwatch** is the primary visual direction: a cinematic, industrial security headquarters with an open-wall 3D operations floor. **Deep Vault** and **Trace Lab** are specialized facilities in the same world for network defense and digital forensics. This is a browser-only training simulator using deterministic synthetic data; it does not contact real targets, collect real passwords, execute files, or change real systems.
 
 ## Run locally
