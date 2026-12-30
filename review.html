@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CyberShield AI • Three directions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0b1015;
+        color: #ecf0f4;
+        font:
+          16px/1.45 "Segoe UI",
+          Arial,
+          sans-serif;
+        margin: 0 auto;
+        padding: 4.5vw;
+        max-width: 1920px;
+      }
+      header,
+      section > div {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 2rem;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(22px, 3.4vw, 54px);
+        letter-spacing: -0.045em;
+        line-height: 1.1;
+      }
+      label,
+      small,
+      figcaption,
+      a {
+        font:
+          12px/1.5 Consolas,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      small {
+        color: #aab8c4;
+        display: block;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-weight: 600;
+        font-size: clamp(22px, 2vw, 34px);
+        letter-spacing: -0.03em;
+      }
+      p {
+        color: #aab8c4;
+      }
+      b {
+        color: #94cce2;
+        margin-right: 12px;
+      }
+      a {
+        color: #b7e5f7;
+        text-underline-offset: 5px;
+        white-space: nowrap;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+        font: 14px inherit;
+        background: transparent;
+        padding: 0.66rem 1rem;
+        border: 1px solid #405460;
+      }
+      button[aria-pressed="true"] {
+        color: #0b1015;
+        background: #c9dce6;
+      }
+      nav {
+        display: flex;
+      }
+      section {
+        border-top: 1px solid #394651;
+        padding: 2rem 0 3rem;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1vw;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        display: block;
+      }
+      figcaption {
+        color: #abb8c3;
+        margin: 20px 0 8px;
+      }
+      main.phone article {
+        max-width: 740px;
+        margin: auto;
+        gap: 3vw;
+      }
+      @media (max-width: 740px) {
+        article {
+          grid-template-columns: 1fr;
+        }
+        section > div,
+        header {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: flex-start;
+        }
+        main.phone article {
+          grid-template-columns: 1fr 1fr;
+        }
+        section {
+          padding: 1.5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>CyberShield AI &nbsp; / &nbsp; The Suspicious Email</small>
+        <h1>Choose a visual direction</h1>
+      </div>
+      <nav aria-label="Screenshot size">
+        <button aria-pressed="true">Desktop</button
+        ><button aria-pressed="false">Phone</button>
+      </nav>
+    </header>
+    <main></main>
+    <script>
+      const directions = [
+        [
+          "a",
+          "Northwatch",
+          "Orbit Station 07, follow the network path and inspect the employee’s workstation.",
+        ],
+        [
+          "b",
+          "Deep Vault",
+          "Step into the aisle and follow the message from one marked rack to the next.",
+        ],
+        [
+          "c",
+          "Trace Lab",
+          "Rotate the forensic copy, separate its layers and inspect a source.",
+        ],
+      ];
+      const main = document.querySelector("main");
+      const base =
+        location.protocol === "file:"
+          ? "http://127.0.0.1:5173/prototypes.html"
+          : "./prototypes.html";
+      for (const [key, title, desc] of directions) {
+        const section = document.createElement("section");
+        section.innerHTML =
+          "<div><div><h2><b>" +
+          key.toUpperCase() +
+          "</b> " +
+          title +
+          "</h2><p>" +
+          desc +
+          '</p></div><a href="' +
+          base +
+          "#" +
+          key +
+          '" target="_blank" rel="noopener">Launch ' +
+          title +
+          " ↗</a></div><article></article>";
+        for (const [mode, label] of [
+          ["entry", "Cinematic entry"],
+          ["work", "3D workspace"],
+        ]) {
+          const figure = document.createElement("figure");
+          figure.innerHTML =
+            "<figcaption>" +
+            label +
+            '</figcaption><a target="_blank" rel="noopener"><img alt="' +
+            title +
+            " — " +
+            label +
+            '" data-file="' +
+            key +
+            " " +
+            mode +
+            '"></a>';
+          section.querySelector("article").append(figure);
+        }
+        main.append(section);
+      }
+      function show(phone) {
+        main.classList.toggle("phone", phone);
+        document
+          .querySelectorAll("button")
+          .forEach((btn, i) =>
+            btn.setAttribute("aria-pressed", String(Boolean(i) === phone)),
+          );
+        for (const img of document.images) {
+          const src =
+            "./screenshots/" +
+            img.dataset.file.replace(" ", phone ? "-phone-" : "-") +
+            ".jpg";
+          img.src = src;
+          img.closest("a").href = src;
+        }
+      }
+      document
+        .querySelectorAll("button")
+        .forEach((btn, i) => (btn.onclick = () => show(Boolean(i))));
+      show(false);
+    </script>
+  </body>
+</html>

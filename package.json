@@ -1,0 +1,42 @@
+{
+  "name": "cybershield-ai-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "tsc --noEmit && vite build && vite build --mode prototypes",
+    "test": "npm run build && npm run test:unit && npm run test:bundle && npm run test:journeys && npm run test:prototype-controls && npm run test:prototype-captures && npm run test:cross-browser",
+    "test:unit": "vitest run",
+    "test:bundle": "node tests/bundle.mjs",
+    "test:journeys": "node tests/product.mjs",
+    "test:prototype-controls": "node tests/controls.mjs",
+    "test:prototype-captures": "node tests/review.mjs",
+    "test:cross-browser": "node tests/cross-browser.mjs",
+    "format": "prettier --write src tests *.html *.json !package-lock.json",
+    "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/bodoni-moda": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

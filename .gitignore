@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+review-temp/
+.vercel/
+*.log
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+screenshots/deep-vault-3d-debug.png
