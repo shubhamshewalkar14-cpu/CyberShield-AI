@@ -101,11 +101,14 @@ function Rendering({ kind, work, focus, motion, links, spread, view, vaultModel 
     const narrow = w / h <= 1,
       dt = Math.min(delta, 0.08),
       s = smooth.current;
+    // Deep Vault's perspective inspection was noticeably slower to settle
+    // than the other rooms. Keep this tuning local to the modeled server hall.
+    const cameraFollowRate = modeledVault ? 12 : 7;
     let pending = false;
     function mix(from: number, to: number) {
       if (!motion || s.snap || Math.abs(from - to) < 0.0001) return to;
       pending = true;
-      return T.MathUtils.lerp(from, to, 1 - Math.exp(-7 * dt));
+      return T.MathUtils.lerp(from, to, 1 - Math.exp(-cameraFollowRate * dt));
     }
     const follow = (aim: T.Vector3) => {
       const gap = s.look.distanceTo(aim);
@@ -376,12 +379,12 @@ export default function Scene(props: Params) {
           view.turn = ortho
             ? view.turn - dx * 0.007
             : clamp(
-                view.turn - dx * 0.003,
+                view.turn - dx * (hall ? 0.0048 : 0.003),
                 hall ? -0.34 : -0.5,
                 hall ? 0.34 : 0.5,
               );
           view.pitch = clamp(
-            view.pitch + dy * 0.005,
+            view.pitch + dy * (hall ? 0.0065 : 0.005),
             ortho ? -0.48 : -0.23,
             ortho ? 0.75 : 0.23,
           );
@@ -390,7 +393,7 @@ export default function Scene(props: Params) {
       }}
       onWheel={(e) => {
         invalidate();
-        if (work) view.zoom = clamp(view.zoom - e.deltaY * 0.001, 0.85, 1.62);
+        if (work) view.zoom = clamp(view.zoom - e.deltaY * (hall ? 0.0015 : 0.001), 0.85, 1.62);
       }}
     >
       <Canvas

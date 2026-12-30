@@ -146,3 +146,9 @@ The provenance blocker for the two background images was resolved by replacement
 Verification: actual refreshed desktop/mobile entry screenshots were inspected; full `npm.cmd test` passed, including build, 5 unit tests, bundle audit, product/accessibility/responsive/offline/fallback checks, prototype capture/control checks, plus Firefox and WebKit smoke at 390×844 and 1440×900. Existing Three/R3F `THREE.Clock` warnings remain. WebKit is not proof of Safari support.
 
 Distribution safeguard: preserve the original workspace history; do not push it because it still contains the prior unverified image binaries and historical screenshots. This sanitized repository uses a fresh root history and replacement assets. The project-authored materials Shubham Sanjay Shewalkar has rights to license are under root MIT `LICENSE`; third-party font notices remain under OFL-1.1 in `public/licenses/`. It has no remote and is not deployed. No secret/private configuration files are included.
+
+## Deep Vault motion fix handoff (2026-12-30)
+
+Only `src/Scene.tsx` motion constants were changed for the modeled Deep Vault: camera follow 7/s to 12/s, drag orbit 0.003 to 0.0048 rad/px, pitch 0.005 to 0.0065 rad/px, wheel zoom 0.001 to 0.0015. Limits and demand rendering remain; no geometry or other-sector controls changed. A visible Chrome session confirmed 1440x900 desktop and 390x844 mobile dimensions, canvas readiness and an actual drag response. Scene counters read 39 meshes, 6 instanced meshes/6,142 instances, 289,076 triangles. No GPU performance bottleneck or GPU throughput was measured; RAF scheduling must not be used as its substitute.
+
+Full automated suite passed after implementation. The existing `v1.0.0` tag points to the earlier release commit and must not be moved; make a new local fix commit only. Do not push/deploy.
